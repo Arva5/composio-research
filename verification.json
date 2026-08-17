@@ -1,0 +1,77 @@
+{
+  "Linear": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "All provided fields are accurate. Linear offers a self-serve GraphQL API and Webhooks authenticated via OAuth 2.0 or Personal Access Tokens, with documentation hosted at developers.linear.app."
+  },
+  "Pylon": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The previously recorded data is accurate. Pylon uses Bearer Token authentication via API keys, requires booking a demo or contacting sales for account provisioning (gated), offers REST API and Webhooks, and currently lacks a known/official MCP server."
+  },
+  "Snowflake": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The provided data accurately describes Snowflake's cloud platform category, multi-factor and token authentication methods, self-serve trial/signup availability, SQL and Snowpark API surfaces, developer portal URL, and current MCP server availability."
+  },
+  "Gorgias": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "All details are accurate. Gorgias provides REST APIs and Webhooks with self-serve API key generation (Basic Auth with email:api_key) and OAuth 2.0 support at developers.gorgias.com."
+  },
+  "Zendesk": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "All fields are accurate. Zendesk provides self-serve developer accounts, REST, GraphQL, and Webhook APIs authenticated via OAuth 2.0 or API tokens, and has existing MCP implementations."
+  },
+  "higgsfield": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "Higgsfield remains a consumer-oriented platform (mobile and web applications) focusing on AI video creation for social content, with no public developer API, API documentation, or developer portal available."
+  },
+  "Pumble": {
+    "correct": false,
+    "corrected_fields": {
+      "auth_method": "Webhook Tokens / Secret URLs",
+      "api_surface": "Incoming and Outgoing Webhooks only. No comprehensive REST API for querying channels, users, or retrieving message history.",
+      "buildability_verdict": "Medium",
+      "blocker": "Lack of a general REST API to fetch workspace metadata, channels, or message history on demand; functionality is limited to event-driven webhooks."
+    },
+    "notes": "Pumble does not support OAuth 2.0, bot tokens, or a full REST API for reading workspace resources. Developer access is primarily restricted to Incoming and Outgoing Webhooks."
+  },
+  "WooCommerce": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The provided information accurately reflects WooCommerce's API architecture, authentication methods (Consumer Key/Secret over HTTP Basic Auth/OAuth 1.0a), self-serve model, REST/Store API surfaces, and developer ecosystem."
+  },
+  "Klaviyo": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The original assessment accurately reflects Klaviyo's REST API features, authentication mechanisms (API Keys and OAuth 2.0), self-serve access model, JSON:API specification compliance, and official SDK offerings."
+  },
+  "PitchBook": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The original assessment is accurate. PitchBook Direct/API requires an enterprise subscription, offers no self-serve developer tier or free sandbox, and uses standard REST/Data Feed interfaces secured via API keys/tokens."
+  },
+  "Aircall": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The data is accurate. Aircall provides self-serve trial/account access, supports Basic Auth (API ID & API Token) and OAuth 2.0, offers comprehensive REST APIs and CTI SDKs at developer.aircall.io, and has no official or major community MCP server."
+  },
+  "Lark": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The assessment is accurate. Lark (Larksuite / Feishu Open Platform) offers self-serve developer access via open.larksuite.com, uses OAuth 2.0 for user and app authentication, provides extensive REST APIs, webhooks, and SDKs, and has several community/open-source MCP server implementations available."
+  },
+  "Twenty": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The data is accurate. Twenty is an open-source CRM with self-serve availability, API Key (Bearer token) authentication, GraphQL and REST APIs, Webhooks, and documentation hosted at docs.twenty.com."
+  },
+  "Intercom": {
+    "correct": true,
+    "corrected_fields": {},
+    "notes": "The details regarding Intercom's developer platform, authentication methods (OAuth 2.0 / Access Tokens), self-serve developer access, and API surface are accurate."
+  }
+}

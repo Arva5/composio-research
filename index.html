@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Composio App Research — Case Study</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 1100px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; background: #fafafa; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .subtitle { color: #666; margin-bottom: 30px; }
+  .headline { background: #111; color: #fff; padding: 24px; border-radius: 10px; margin-bottom: 30px; }
+  .headline h2 { margin-top: 0; font-size: 18px; }
+  .headline ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.7; }
+  .cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px 20px; flex: 1; min-width: 160px; }
+  .card .num { font-size: 28px; font-weight: 700; }
+  .card .label { color: #666; font-size: 13px; }
+  section { margin-bottom: 40px; }
+  h2 { border-bottom: 2px solid #eee; padding-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; }
+  th { background: #f2f2f2; cursor: pointer; position: sticky; top: 0; }
+  tr:hover { background: #f7f7f7; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .tag.self { background: #d3f5d3; color: #1a6b1a; }
+  .tag.gated { background: #ffe0b3; color: #8a5300; }
+  .tag.unknown { background: #eee; color: #666; }
+  .verify-item { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
+  .verify-item.wrong { border-left: 4px solid #d9534f; }
+  .verify-item.correct { border-left: 4px solid #4caf50; }
+  .search { padding: 8px 12px; width: 100%; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+  .note { color: #666; font-size: 13px; font-style: italic; }
+  footer { color: #999; font-size: 12px; margin-top: 60px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>Composio App Research — Case Study</h1>
+<p class="subtitle">Automated research + verification across a sample of real-world apps, to assess agent-toolkit buildability.</p>
+
+<div class="headline">
+  <h2>Headline findings</h2>
+  <ul id="headline-list"><li>Loading...</li></ul>
+</div>
+
+<div class="cards" id="summary-cards"></div>
+
+<section>
+  <h2>How it was built</h2>
+  <p>A Python research agent (<code>research_agent.py</code>) queried the Gemini API for each app, asking for structured JSON covering category, auth method, self-serve vs gated access, API surface, buildability verdict, blockers, and evidence URLs. Results were cached incrementally to <code>results.json</code> so progress survived rate limits.</p>
+  <p>A second script (<code>verify_agent.py</code>) re-ran a random sample through a critical self-check pass, comparing the original answer against a fresh independent lookup and flagging any mismatches. A human then manually cross-checked a further sample directly against official docs (see Verification section below).</p>
+  <p class="note">Where it needed a human: resolving API rate-limit stalls, picking the sample apps for manual verification, reading raw docs pages to confirm/deny the agent's claims, and judging edge cases (e.g. apps with no public API at all).</p>
+</section>
+
+<section>
+  <h2>Results table</h2>
+  <input class="search" id="search" placeholder="Search apps...">
+  <table id="results-table">
+    <thead>
+      <tr>
+        <th>App</th><th>Category</th><th>Auth</th><th>Access</th><th>MCP</th><th>Verdict</th><th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody id="results-body"></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Verification — accuracy check</h2>
+  <p id="verify-summary"></p>
+  <div id="verify-list"></div>
+</section>
+
+<footer>Composio App Research Case Study — built with a Python + Gemini research pipeline.</footer>
+
+<script>
+async function loadJSON(path) {
+  try {
+    const res = await fetch(path);
+    return await res.json();
+  } catch (e) {
+    console.error("Failed to load " + path, e);
+    return null;
+  }
+}
+
+async function main() {
+  const results = await loadJSON('results.json');
+  const summary = await loadJSON('summary.json');
+  const verification = await loadJSON('verification.json');
+
+  if (!results || !summary) {
+    document.body.innerHTML = "<p>Could not load data files. Make sure you're running this via a local server (e.g. <code>python -m http.server</code>), not by double-clicking the file.</p>";
+    return;
+  }
+
+  // --- Summary cards ---
+  const selfPct = Math.round(100 * summary.access_breakdown.self_serve / summary.total_apps);
+  const gatedPct = Math.round(100 * summary.access_breakdown.gated / summary.total_apps);
+  const mcpPct = Math.round(100 * summary.mcp_exists_count / summary.total_apps);
+
+  document.getElementById('summary-cards').innerHTML = `
+    <div class="card"><div class="num">${summary.total_apps}</div><div class="label">Apps researched</div></div>
+    <div class="card"><div class="num">${selfPct}%</div><div class="label">Self-serve access</div></div>
+    <div class="card"><div class="num">${gatedPct}%</div><div class="label">Gated (paid/partner/approval)</div></div>
+    <div class="card"><div class="num">${mcpPct}%</div><div class="label">Already have an MCP server</div></div>
+  `;
+
+  // --- Headline list ---
+  const topAuth = Object.entries(summary.auth_breakdown).sort((a,b)=>b[1]-a[1])[0];
+  const topVerdict = Object.entries(summary.verdict_breakdown).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('headline-list').innerHTML = `
+    <li><b>${topAuth[0]}</b> is the dominant auth method (${topAuth[1]} of ${summary.total_apps} apps).</li>
+    <li><b>${selfPct}%</b> of apps offer self-serve developer access — no sales call needed.</li>
+    <li><b>${gatedPct}%</b> are gated behind paid plans, admin approval, or partnerships — these need outreach, not just code.</li>
+    <li>Most apps land in the <b>"${topVerdict[0]}"</b> buildability bucket (${topVerdict[1]} apps).</li>
+    <li><b>${mcpPct}%</b> of researched apps already have an existing MCP server — quick wins for toolkit-building.</li>
+  `;
+
+  // --- Table ---
+  const tbody = document.getElementById('results-body');
+  function renderTable(filter) {
+    tbody.innerHTML = '';
+    Object.entries(results).forEach(([app, d]) => {
+      if (filter && !app.toLowerCase().includes(filter.toLowerCase())) return;
+      const accessRaw = (d.self_serve_or_gated || '').toLowerCase();
+      const accessClass = accessRaw.includes('self') ? 'self' : accessRaw.includes('gate') ? 'gated' : 'unknown';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><b>${app}</b></td>
+        <td>${d.category || ''}</td>
+        <td>${d.auth_method || ''}</td>
+        <td><span class="tag ${accessClass}">${d.self_serve_or_gated || 'unknown'}</span></td>
+        <td>${d.mcp_exists ? '✅' : '—'}</td>
+        <td>${d.buildability_verdict || ''}</td>
+        <td>${d.evidence_url ? `<a href="${d.evidence_url}" target="_blank">docs</a>` : ''}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+  renderTable('');
+  document.getElementById('search').addEventListener('input', e => renderTable(e.target.value));
+
+  // --- Verification section ---
+  if (verification) {
+    const entries = Object.entries(verification);
+    const correct = entries.filter(([_, v]) => v.correct).length;
+    const pct = Math.round(100 * correct / entries.length);
+    document.getElementById('verify-summary').innerHTML =
+      `Automated self-check pass on a random sample of <b>${entries.length}</b> apps: <b>${correct} correct</b> (${pct}% accuracy), <b>${entries.length - correct} flagged wrong</b>. See details below — mistakes are shown honestly, not hidden.`;
+
+    const list = document.getElementById('verify-list');
+    entries.forEach(([app, v]) => {
+      const div = document.createElement('div');
+      div.className = 'verify-item ' + (v.correct ? 'correct' : 'wrong');
+      div.innerHTML = `<b>${app}</b> — ${v.correct ? '✅ Correct' : '❌ Flagged incorrect'}<br><span class="note">${v.notes || ''}</span>`;
+      list.appendChild(div);
+    });
+  }
+}
+
+main();
+</script>
+
+</body>
+</html>

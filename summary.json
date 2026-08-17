@@ -1,0 +1,145 @@
+{
+  "total_apps": 94,
+  "auth_breakdown": {
+    "OAuth2": 21,
+    "OAuth2 + API Key/Token": 38,
+    "API Key / Token": 26,
+    "Basic Auth": 3,
+    "Other": 6
+  },
+  "access_breakdown": {
+    "self_serve": 75,
+    "gated": 15,
+    "unknown": 4
+  },
+  "verdict_breakdown": {
+    "Buildable": 59,
+    "Other": 21,
+    "Hard / Low": 3,
+    "Buildable (with caveats)": 5,
+    "Blocked": 6
+  },
+  "category_breakdown": {
+    "Team Collaboration & Messaging": 1,
+    "Payments & Financial Infrastructure": 1,
+    "Productivity & Workspace": 2,
+    "Customer Relationship Management (CRM)": 1,
+    "CRM & Customer Engagement": 1,
+    "CRM": 5,
+    "Project Management & Workflow Automation": 1,
+    "CRM & Sales Automation": 1,
+    "CRM & Deal Management": 1,
+    "Customer Support Platform": 1,
+    "Customer Support & Messaging": 1,
+    "Customer Support & Operations": 1,
+    "Customer Support & Helpdesk": 2,
+    "Customer Support": 2,
+    "Enterprise Collaboration": 1,
+    "Customer Support & Ticketing": 1,
+    "Communications Platform as a Service (CPaaS)": 1,
+    "Team Collaboration & Business Messaging": 1,
+    "Team Communication": 1,
+    "Communication Platform": 1,
+    "Messaging & Communication": 1,
+    "Messaging & Customer Experience": 1,
+    "Cloud Telephony & Call Center": 1,
+    "Email Marketing & Marketing Automation": 1,
+    "All-in-One Marketing Platform": 1,
+    "Transactional Email": 1,
+    "E-commerce": 2,
+    "Customer Support & Shared Inbox": 1,
+    "Customer Service / Help Desk": 1,
+    "CPaaS / Communications API": 1,
+    "Digital Advertising": 2,
+    "AdTech & Digital Advertising": 1,
+    "CRM & Marketing Automation": 1,
+    "Marketing Automation & Customer Data Platform": 1,
+    "Social Media & Visual Search": 1,
+    "Social Media": 1,
+    "E-Commerce Platform": 2,
+    "E-commerce Platform": 3,
+    "E-commerce & Website Builder": 1,
+    "E-commerce & Creator Economy": 1,
+    "Creator Economy / Fan Engagement": 1,
+    "Product Analytics": 1,
+    "Developer Tools": 2,
+    "SEO & Marketing Data APIs": 1,
+    "SEO & Marketing Tools": 1,
+    "SEO & Marketing Analytics": 1,
+    "Web Scraping": 1,
+    "Web Scraping & Data Extraction": 2,
+    "Web Scraping & Data Infrastructure": 1,
+    "Mobile Messaging & SMS Marketing": 1,
+    "GTM Automation & Data Enrichment": 1,
+    "Developer Infrastructure": 1,
+    "Backend-as-a-Service (BaaS)": 1,
+    "Graph Database": 1,
+    "Cloud Data Platform": 1,
+    "Database as a Service": 1,
+    "Observability & Monitoring": 1,
+    "Error Tracking & Observability": 1,
+    "Project Management": 3,
+    "Project Management & Issue Tracking": 1,
+    "Cloud Platform & Developer Tools": 1,
+    "Low-Code Database": 1,
+    "Project Management & Work OS": 1,
+    "Project Management & Collaboration": 1,
+    "Financial Data & Open Banking API": 1,
+    "Cryptocurrency Exchange": 1,
+    "Payments & Billing": 1,
+    "Payment Processing": 1,
+    "Accounting & Financial Management": 1,
+    "Corporate Cards & Spend Management": 1,
+    "Corporate Spend & Financial Management": 1,
+    "Financial Data & Market Intelligence": 1,
+    "AI Knowledge Base & Research Assistant": 1,
+    "AI Meeting Assistant": 1,
+    "Research AI / Academic Search": 1,
+    "Document Parsing & Extraction API": 1,
+    "Generative AI Video": 1,
+    "Meeting Intelligence": 1
+  },
+  "top_blockers": [
+    [
+      "Workspace admin permissions required to install or approve custom apps in restricted organizations.",
+      1
+    ],
+    [
+      "KYC/Business verification and compliance approval required prior to processing live payments (sandbox is fully unblocked).",
+      1
+    ],
+    [
+      "Requires an enterprise subscription or official partner account with Intapp/DealCloud; no public self-serve sandbox or developer registration.",
+      1
+    ],
+    [
+      "Requires account provisioning via sales demo/contact to generate API keys",
+      1
+    ],
+    [
+      "Requires Meta Business Verification, dedicated phone number not currently registered on personal WhatsApp, and Meta approval for outbound message templates.",
+      1
+    ],
+    [
+      "No free self-serve developer sandbox; requires access to an active customer instance or partner environment.",
+      1
+    ],
+    [
+      "Production access requires Google Ads Developer Token application approval; test accounts are available immediately.",
+      1
+    ],
+    [
+      "Requires Meta App Review, App Verification, and Business Verification to gain Standard or Advanced Access levels for multi-tenant production use.",
+      1
+    ],
+    [
+      "Access to LinkedIn Marketing APIs requires applying and getting approved for the LinkedIn Marketing Developer Platform (MDP).",
+      1
+    ],
+    [
+      "Requires a Pinterest Business Account and manual app review process to gain Standard (Production) access; Trial/Sandbox access is restricted to test accounts and limited endpoints.",
+      1
+    ]
+  ],
+  "mcp_exists_count": 40
+}
